@@ -4,6 +4,18 @@ JobPilot's Supabase Free organization has a 5 GB uncached-egress allowance per
 billing cycle. Exceeding it can restrict every project with HTTP 402. Egress is a
 hard production budget, not only a billing metric.
 
+## Scan worker runner compatibility — December 2, 2026
+
+The scan job pins Ubuntu 24.04 because the December 2 manual workflow failed
+before collection when Playwright 1.59 rejected Ubuntu 26.04 from `ubuntu-latest`.
+This changes only the GitHub runner image. Scan modes, schedules, concurrency,
+SQL projections, row/file bounds and existing egress reservations are unchanged.
+Incremental Supabase calls/hour or day, rows/call and bytes/row or file are zero;
+the existing per-scan budget still applies. No production retry or scan was
+triggered by this local change. Check daily Supabase egress before a bulk retry.
+The external-worker workflow regression checks the supported runner and retains
+the bounded preflight before Chromium installation.
+
 ## G-STAT posting URL encoding — October 22, 2026
 
 The G-STAT form guard compares the same posting after one strict UTF-8 URL-path

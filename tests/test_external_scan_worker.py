@@ -119,6 +119,7 @@ def test_github_workflow_runs_worker_directly_and_render_image_has_no_chromium_i
     assert workflow.index("--mode recover") < workflow.index("--check-only")
     assert "httpx==0.28.1" in workflow
     assert "steps.work.outputs.needed == 'true'" in workflow
+    assert "    runs-on: ubuntu-24.04\n" in workflow.split("\n  finalize:", 1)[0]
     assert "playwright install --with-deps chromium" in workflow
     assert "/api/cron/scan" not in workflow
     assert "JOBPILOT_URL" not in workflow
